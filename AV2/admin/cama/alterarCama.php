@@ -8,16 +8,26 @@
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['cod'])) {
         $cod = $_GET['cod'];
 
-        $sql = "SELECT c.codQua, c.status FROM cama WHERE cod = $cod";
+        $sql = "SELECT c.codQua, c.status FROM cama c WHERE c.cod = ?";
         $stmt = $con->prepare($sql);
         $stmt->bind_param("i", $cod);
         $stmt->execute();
 
         $resultado = $stmt->get_result();
 
+        if ($resultado->num_rows > 0) {
+            $linha = $resultado->fetch_assoc();
+
+            $codQua = $linha['codQua'];
+            $status = $linha['status'];
+
+        } else {
+            $msgErro = "Cama não encontrada.";
+        }
+
         $stmt->close();
         $con->close();
-        exit();
+    }
 ?>
 
 <!DOCTYPE html>
@@ -51,9 +61,9 @@
             };
             console.log("Enviando dados para o servidor...");
 
-            xmlhttp.open("POST", "http://localhost/DAW/exercicios/AV2/php/cama/excluirCama.php", true);
+            xmlhttp.open("POST", "http://localhost/DAW/exercicios/AV2/admin/cama/alterarCamaFinal.php", true);
             xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-            xmlhttp.send("cod=" + encodeURIComponent(cod) + "&status=" + encodeURIComponent(status) + encodeURIComponent(codQua));
+            xmlhttp.send("cod=" + encodeURIComponent(cod) + "&codQua=" + encodeURIComponent(codQua) + "&status=" + encodeURIComponent(status));
         }
     </script>
 

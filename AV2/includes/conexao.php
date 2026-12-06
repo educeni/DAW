@@ -1,8 +1,8 @@
 <?php
-    $host = "127.0.0.1";
+    $host = "localhost";
     $usuario = "root";
     $senha = "";
-    $banco = "av1_daw";
+    $banco = "albergue";
 
     $con = new mysqli($host, $usuario, $senha, $banco);
 

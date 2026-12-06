@@ -5,6 +5,11 @@
         $status = $_POST['status'];
         $codQua = $_POST['codQua'];
 
+        if ($cod == "" || $codQua == "" || ($status == "")) {
+            echo json_encode("Dados inválidos!");
+            exit;
+        }
+
         $sql = "INSERT INTO cama (cod, status, codQua) VALUES ('$cod', '$status', '$codQua')";
         
         $resultado = $con->query($sql);
@@ -44,7 +49,7 @@
                     document.getElementById("msg").innerHTML = "Erro ao incluir cama.";
                 }
             };
-            xmlhttp.open("POST", "http://localhost/DAW/AV2/php/cama/incluirCama.php", true);
+            xmlhttp.open("POST", "http://localhost/DAW/AV2/admin/cama/incluirCama.php", true);
             xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
             xmlhttp.send("cod=" + encodeURIComponent(cod) + "&status=" + encodeURIComponent(status) + "&codQua=" + encodeURIComponent(codQua));
             console.log("Requisição enviada.");

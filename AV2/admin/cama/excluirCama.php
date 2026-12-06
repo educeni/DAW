@@ -46,7 +46,7 @@
                     document.getElementById("msg").innerHTML = "Erro ao excluir cama.";
                 }
             };
-            xmlhttp.open("POST", "http://localhost/DAW/AV2/php/cama/excluirCama.php", true);
+            xmlhttp.open("POST", "http://localhost/DAW/AV2/admin/cama/excluirCama.php", true);
             xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
             xmlhttp.send("cod=" + encodeURIComponent(cod));
         }

@@ -4,7 +4,7 @@
 
         $cod = trim($_GET['cod']);
 
-        if ($cod <= 0) {
+        if (($cod <= 0) || $cod == "") {
             echo "<p>codigo da cama inválido!</p>";
             exit();
         }
@@ -67,7 +67,7 @@
             };
 
             console.log("Enviando dados para o servidor...");
-            xmlhttp.open("GET", "http://localhost/DAW/AV2/php/cama/listarCama.php" +
+            xmlhttp.open("GET", "http://localhost/DAW/AV2/admin/cama/listarCama.php" +
                         "?cod=" + encodeURIComponent(cod), true);
             xmlhttp.send();
         }
