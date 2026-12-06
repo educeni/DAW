@@ -1,6 +1,5 @@
 <?php
-    include "../includes/verificaCliente.php";
-    include "../includes/conexao.php";
+    require_once("../includes/conexao.php");
 
     date_default_timezone_set("America/Sao_Paulo");
 
