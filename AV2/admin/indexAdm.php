@@ -106,7 +106,7 @@
                         "?cod=" + encodeURIComponent(cod), true);
             xmlhttp.send();
         }
-        
+
         function alterarQuarto() {
             let codQua = document.getElementById("codQua").value;
             let status = document.getElementById("status").value;
@@ -202,29 +202,23 @@
                 "&valorDiaria=" + encodeURIComponent(valorDiaria)
             );
         }
-
     </script>
 
     <h1>Camas</h1>
-    <a href="cama/incluirCama.php">Incluir Cama</a>
-    <br>
-    <a href="cama/pedeCama.html">Alterar uma cama</a>
-    <br>
-    <a href="cama/listarCamas.php">Listar todas as camas</a>
-    <br>
-    <a href="cama/listarCama.php">Listar uma cama</a>
-    <br>
-    <a href="cama/excluirCama.php">Excluir uma cama</a>
+    <input type="button" value="Incluir Cama" onclick="incluirCama()">
+    <input type="button" value="Excluir Cama" onclick="excluirCama()">
+    <input type="button" value="Alterar Cama" onclick="alterarCama()">
+    <input type="button" value="Listar Cama" onclick="listarCama()">
     <br>
 
     <h1>Quartos</h1>
-    <a href="incluirQuarto.php">Incluir Quartos</a>
+    <input type="button" value="Incluir Quartos" onclick="incluirQuarto()">
     <br>
-    <a href="pedeQuarto.html">Alterar um Quarto</a>
+    <input type="button" value="Alterar um Quarto" onclick="alterarQuarto()">
     <br>
-    <a href="listarQuartos.php">Listar um Quarto</a>
+    <input type="button" value="Listar um Quarto" onclick="listarQuarto()">
     <br>
-    <a href="excluirQuarto.php">Excluir um Quarto</a>
+    <input type="button" value="Excluir um Quarto" onclick="excluirQuarto()">
     <br>
 
     <h1>Reservas</h1>
