@@ -1,26 +1,21 @@
 <?php
     require_once("../includes/conexao.php");
-    if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['cod'])) {
 
+    if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['cod'])) {
         $cod = trim($_GET['cod']);
 
-        if (($cod <= 0) || $cod == "") {
+        if ($cod <= 0) {
             echo "<p>codigo da cama inválido!</p>";
             exit();
         }
 
         $sql = "SELECT c.cod, c.codQua, c.status
-                    FROM cama c
-                    WHERE cod = $cod";
+                FROM cama c
+                WHERE c.cod = $cod";
 
-        $stmt = $con->prepare($sql);
-        $stmt->bind_param("i", $cod);
-        $stmt->execute();
+        $resultado = $con->query($sql);
 
-        $resultado = $stmt->get_result();
-
-        if ($resultado->num_rows > 0) {
-
+        if ($resultado && $resultado->num_rows > 0) {
             $dados = $resultado->fetch_assoc();
 
             echo "codigo da cama: " . htmlspecialchars($dados['cod']) . "<br>";
@@ -32,7 +27,6 @@
             echo "<p>cama não encontrada!</p>";
         }
 
-        $stmt->close();
         $con->close();
         exit();
     }

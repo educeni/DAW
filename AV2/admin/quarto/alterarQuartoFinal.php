@@ -9,39 +9,25 @@
         $valorDiaria = $_POST['valorDiaria'];
         $status = $_POST['status'];
 
-        $con->begin_transaction();
-
         $sql = "UPDATE quarto
-                SET numero = ?, capacidade = ?, descricao = ?,
-                    valorDiaria = ?, status = ?
-                WHERE codQua = ?";
+                SET numero = $numero,
+                    capacidade = $capacidade,
+                    descricao = '$descricao',
+                    valorDiaria = $valorDiaria,
+                    status = '$status'
+                WHERE codQua = $codQua";
 
-        $stmt = $con->prepare($sql);
-
-        $stmt->bind_param(
-            "iisdsi",
-            $numero,
-            $capacidade,
-            $descricao,
-            $valorDiaria,
-            $status,
-            $codQua
-        );
-
-        $resultado = $stmt->execute();
+        $resultado = $con->query($sql);
 
         if ($resultado) {
-            $con->commit();
             $resp = "Quarto alterado com sucesso!";
         } else {
-            $con->rollback();
             $resp = "Erro ao alterar quarto!";
         }
 
         // Enviando a resposta em formato JSON
         echo json_encode($resp);
 
-        $stmt->close();
         $con->close();
         exit();
     }

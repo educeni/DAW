@@ -1,31 +1,21 @@
 <?php
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        require_once("../includes/conexao.php");
+    require_once("../includes/conexao.php");
 
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $codQua = $_POST['codQua'];
 
-        $con->begin_transaction();
+        $sql = "DELETE FROM quarto WHERE codQua = $codQua";
+        $resultado = $con->query($sql);
 
-        $sql = "DELETE FROM quarto WHERE codQua = ?";
-
-        $stmt = $con->prepare($sql);
-
-        $stmt->bind_param("i", $codQua);
-
-        $resultado = $stmt->execute();
-
-        if ($resultado && $stmt->affected_rows > 0) {
-            $con->commit();
+        if ($resultado && $con->affected_rows > 0) {
             $resp = "Quarto excluído com sucesso!";
         } else {
-            $con->rollback();
             $resp = "Erro ao excluir quarto ou quarto não encontrado!";
         }
 
         // Enviando a resposta em formato JSON
         echo json_encode($resp);
 
-        $stmt->close();
         $con->close();
         exit();
     }

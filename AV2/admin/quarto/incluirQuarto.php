@@ -2,17 +2,14 @@
     require_once("conexao.php");
     
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
         $numero = $_POST['numero'];
         $capacidade = $_POST['capacidade'];
         $descricao = $_POST['descricao'];
         $valorDiaria = $_POST['valorDiaria'];
 
-        if ($numero <= 0 || $valorDiaria <= 0 ||
-            ($capacidade != 4 && $capacidade != 8 && $capacidade != 12)) {
-
+        if ($numero <= 0 || $valorDiaria <= 0 || ($capacidade != 4 && $capacidade != 8 && $capacidade != 12)) {
             echo json_encode("Dados inválidos!");
-            exit;
+            exit();
         }
 
         if ($capacidade == 8) {
@@ -21,12 +18,10 @@
             $banheiro = "Sim";
         }
 
-        $sql = "INSERT INTO quarto
-                (numero, capacidade, banheiro, descricao, valorDiaria)
-                VALUES
-                ($numero, $capacidade, '$banheiro', '$descricao', $valorDiaria)";
+        $sql = "INSERT INTO quarto (numero, capacidade, banheiro, descricao, valorDiaria)
+                VALUES ($numero, $capacidade, '$banheiro', '$descricao', $valorDiaria)";
 
-        $resultado = mysqli_query($con, $sql);
+        $resultado = $con->query($sql);
 
         if ($resultado) {
             $resp = "Quarto cadastrado com sucesso!";
@@ -36,10 +31,8 @@
 
         // enviando a resposta em formato JSON
         echo json_encode($resp);
-
-        mysqli_close($con);
-
-        exit;
+        $con->close();
+        exit();
     }
 ?>
 

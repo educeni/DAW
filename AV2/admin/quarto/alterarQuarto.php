@@ -6,19 +6,17 @@
     $msgErro = "";
 
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['codQua'])) {
+
         $codQua = $_GET['codQua'];
 
-        $sql = "SELECT q.codQua, q.numero, q.capacidade, q.descricao, 
-                    q.valorDiaria, q.status 
-                FROM quarto q WHERE q.codQua = ?";
+        $sql = "SELECT q.codQua, q.numero, q.capacidade, q.descricao, q.valorDiaria, q.status
+                FROM quarto q
+                WHERE q.codQua = $codQua";
 
-        $stmt = $con->prepare($sql);
-        $stmt->bind_param("i", $codQua);
-        $stmt->execute();
+        $resultado = $con->query($sql);
 
-        $resultado = $stmt->get_result();
+        if ($resultado && $resultado->num_rows > 0) {
 
-        if ($resultado->num_rows > 0) {
             $linha = $resultado->fetch_assoc();
 
             $codQua = $linha['codQua'];
@@ -27,8 +25,6 @@
         } else {
             $msgErro = "Quarto não encontrado.";
         }
-
-        $stmt->close();
         $con->close();
     }
 ?>

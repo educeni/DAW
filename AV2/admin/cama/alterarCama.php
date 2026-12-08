@@ -1,5 +1,6 @@
 <?php
     require_once("../includes/conexao.php");
+
     $cod = '';
     $codQua = "";
     $status = "";
@@ -8,14 +9,13 @@
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['cod'])) {
         $cod = $_GET['cod'];
 
-        $sql = "SELECT c.codQua, c.status FROM cama c WHERE c.cod = ?";
-        $stmt = $con->prepare($sql);
-        $stmt->bind_param("i", $cod);
-        $stmt->execute();
+        $sql = "SELECT c.codQua, c.status
+                FROM cama c
+                WHERE c.cod = $cod";
 
-        $resultado = $stmt->get_result();
+        $resultado = $con->query($sql);
 
-        if ($resultado->num_rows > 0) {
+        if ($resultado && $resultado->num_rows > 0) {
             $linha = $resultado->fetch_assoc();
 
             $codQua = $linha['codQua'];
@@ -24,8 +24,6 @@
         } else {
             $msgErro = "Cama não encontrada.";
         }
-
-        $stmt->close();
         $con->close();
     }
 ?>

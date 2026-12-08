@@ -9,7 +9,6 @@
             echo json_encode("Dados inválidos!");
             exit;
         }
-
         $sql = "INSERT INTO cama (cod, status, codQua) VALUES ('$cod', '$status', '$codQua')";
         
         $resultado = $con->query($sql);
