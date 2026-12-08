@@ -13,26 +13,21 @@
             exit;
         }
 
-        $sql = "INSERT INTO usuario (nome, email, telefone, senha, tipo) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO usuario (nome, email, telefone, senha, tipo)
+                VALUES ('$nome', '$email', '$telefone', '$senha', '$tipo')";
 
-        $stmt = $con->prepare($sql);
-        $stmt->bind_param("sssss", $nome, $email, $telefone, $senha, $tipo);
+        $resultado = $con->query($sql);
 
-        $resultado = $stmt->execute();
-
-        if ($resultado){
+        if ($resultado) {
             $resp = "cliente";
-        }
-        else {
+        } else {
             $resp = "Erro ao realizar cadastro!";
         }
 
         // enviando a resposta em formato JSON
         echo json_encode($resp);
 
-        $stmt->close();
         mysqli_close($con);
-
         exit();
     }
 ?>

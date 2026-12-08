@@ -5,36 +5,26 @@
         $email = $_POST['email'];
         $senha = $_POST['senha'];
 
-        $sql = "SELECT * FROM usuario WHERE email = ?";
+        $sql = "SELECT * FROM usuario WHERE email = '$email'";
 
-        $result = $con->prepare($sql);
-        $result->bind_param("s", $email);
-        $result->execute();
+        $resultado = $con->query($sql);
 
-        $resultado = $result->get_result();
+        if ($resultado && $resultado->num_rows > 0) {
 
-        if ($resultado->num_rows > 0) {
             $linha = $resultado->fetch_assoc();
 
-            if ($linha['senha'] == $senha && ($linha['email'] == $email)) {
+            if ($linha['senha'] == $senha && $linha['email'] == $email) {
                 if ($linha['tipo'] == "admin") {
                     $resp = "admin";
                 } else {
                     $resp = "cliente";
                 }
-            } else {
-                $resp = "Email ou senha incorretos!";
-            }
-        }
-        else {
+        } else {
             $resp = "Email ou senha incorretos!";
         }
-         
         echo json_encode($resp);
 
-        $result->close();
         mysqli_close($con);
-
         exit();
     }
 ?>
